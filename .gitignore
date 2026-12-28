@@ -1,0 +1,8 @@
+node_modules/
+dist/
+APEX.html
+*.local
+*.log
+.DS_Store
+.vscode/
+.idea/
