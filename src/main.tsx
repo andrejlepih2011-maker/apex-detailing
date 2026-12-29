@@ -1,6 +1,5 @@
 import { StrictMode, useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import './base.css'
 import Hero, { Header, Footer } from './Hero'
 import { Services, About } from './Studio'
 import { Comparison, Works } from './Works'

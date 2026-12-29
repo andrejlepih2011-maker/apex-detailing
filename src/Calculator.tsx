@@ -1,4 +1,4 @@
-import { ArrowUpRight, Check, RotateCcw } from 'lucide-react'
+import { CalendarDays, Check, RotateCcw } from 'lucide-react'
 import { breakdown, cars, extras, initialSelection, rub, services, type Selection } from './pricing'
 import './calculator.css'
 
@@ -78,7 +78,6 @@ function Calculator({ selection, onChange, onBook }: Props) {
   return (
     <section className="section calc" id="calculator" aria-labelledby="calc-title">
       <div className="wrap">
-        <div className="eyebrow">Расчёт</div>
         <h2 className="section-title" id="calc-title">Калькулятор</h2>
         <div className="calc-layout">
           <div className="calc-options">
@@ -129,6 +128,7 @@ function Calculator({ selection, onChange, onBook }: Props) {
                 </>
               )}
               <div className="calc-formula">
+                <span>Расчёт</span>
                 <p>Услуги × коэффициент авто + опции</p>
                 <strong>{rub(basePrice)} × {factor(car.factor)} + {rub(extraPrice)}</strong>
               </div>
@@ -141,7 +141,7 @@ function Calculator({ selection, onChange, onBook }: Props) {
                 </output>
               </div>
               <button type="button" className="btn btn-primary" onClick={onBook} disabled={!hasService}>
-                Записаться <ArrowUpRight size={20} aria-hidden="true" />
+                <CalendarDays size={20} aria-hidden="true" /> Записаться
               </button>
             </div>
           </div>

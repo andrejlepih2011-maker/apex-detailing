@@ -7,9 +7,9 @@ export function Comparison() {
   const [position,setPosition] = useState(50)
   return <section className="section comparison" aria-labelledby="compare-title">
     <div className="wrap">
-      <div className="eyebrow">Полировка кузова</div>
       <div className="compare-header">
         <h2 className="section-title" id="compare-title">До и после</h2>
+        <div className="compare-service">Полировка кузова</div>
         <p>Передвиньте разделитель, чтобы сравнить отражение света на лаке. Это демонстрация эффекта полировки.</p>
       </div>
       <div className="compare-stage" data-photo>
@@ -76,9 +76,11 @@ export function Works() {
 
   return <section className="section works" id="works" aria-labelledby="works-title">
     <div className="wrap">
-      <div className="eyebrow">Демонстрационные проекты</div>
       <div className="works-header">
-        <h2 className="section-title" id="works-title">Наши работы</h2>
+        <div className="works-heading">
+          <h2 className="section-title" id="works-title">Наши работы</h2>
+          <div className="section-caption">Демонстрационные проекты</div>
+        </div>
         <div className="filters" role="group" aria-label="Фильтр по категориям">
           {categories.map(cat => <button key={cat} aria-pressed={cat === filter}
             onClick={()=> setFilter(cat)}>{cat}</button>)}

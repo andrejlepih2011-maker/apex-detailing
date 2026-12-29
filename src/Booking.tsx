@@ -1,5 +1,5 @@
 import { useRef, useState, type FormEvent } from 'react'
-import { ArrowUpRight, Check } from 'lucide-react'
+import { Pencil, Check, CalendarDays } from 'lucide-react'
 import { breakdown, rub, services, type Selection } from './pricing'
 import './booking.css'
 
@@ -82,13 +82,13 @@ export default function Booking({ selection, onChange }: Props) {
     <section className="section booking" id="contacts" aria-labelledby="booking-title">
       <form className="wrap booking-layout" onSubmit={submit} noValidate>
         <div className="booking-intro">
-          <div className="eyebrow">Контакты</div>
           <h2 className="section-title" id="booking-title">Запись в&nbsp;студию</h2>
           <p>APEX — концепт для портфолио. Услуги представлены для примера.
             У студии нет действующего адреса и телефона.</p>
         </div>
 
         <div className="booking-fields">
+          <div className="booking-label">Контакты</div>
           <div className="booking-field">
             <label htmlFor="booking-name">Имя</label>
             <input {...inputProps('name')} type="text" autoComplete="given-name" maxLength={70} placeholder="Как к вам обращаться" required />
@@ -136,7 +136,7 @@ export default function Booking({ selection, onChange }: Props) {
         <div className="booking-summary">
           <div className="booking-car">
             <strong>{car.title}</strong>
-            <a href="#calculator">Изменить расчёт <ArrowUpRight size={16} aria-hidden="true" /></a>
+            <a href="#calculator"><Pencil size={16} aria-hidden="true" /> Изменить расчёт</a>
           </div>
           {chosenServices.length + chosenExtras.length > 0 && (
             <ul>
@@ -153,7 +153,7 @@ export default function Booking({ selection, onChange }: Props) {
 
         <div className="booking-submit">
           <button type="submit" className="btn btn-primary">
-            Оформить заявку <ArrowUpRight size={20} aria-hidden="true" />
+            <CalendarDays size={20} aria-hidden="true" /> Оформить заявку
           </button>
           <p>Это демоформа. Данные не сохраняются и никуда не отправляются.</p>
         </div>
@@ -169,7 +169,7 @@ export default function Booking({ selection, onChange }: Props) {
         <div>
           <Check size={44} strokeWidth={1.6} aria-hidden="true" />
           <h3 id="booking-success">Демозаявка оформлена</h3>
-          <p>{demoDate} · {rub(amount)}</p>
+          <p>{demoDate}<br/>{rub(amount)}</p>
           <p id="booking-success-note">Вы прошли пробную запись. Данные никуда не отправлены,
             время в студии не забронировано.</p>
           <button type="button" className="btn btn-primary" onClick={() => confirmation.current?.close()}>

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ArrowUpRight, Plus, Clock3 } from 'lucide-react'
+import { Calculator, Plus, Clock3 } from 'lucide-react'
 import { Photo, pad } from './common'
 import { services, rub } from './pricing'
 import './studio.css'
@@ -42,8 +42,10 @@ export function Services({ onChoose }: {onChoose: (id: string) => void}) {
   const [photo, setPhoto] = useState('polish')
   return <section className="section services" id="services" aria-labelledby="services-title">
     <div className="wrap">
-      <div className="eyebrow">Уход и защита</div>
-      <h2 className="section-title" id="services-title">Услуги студии</h2>
+      <div className="services-heading">
+        <h2 className="section-title" id="services-title">Услуги студии</h2>
+        <span className="section-caption">Уход и защита</span>
+      </div>
       <div className="service-layout">
         <div className="service-preview" data-photo>
           <Photo key={photo} file={photo} alt={descriptions[photo].alt} />
@@ -68,7 +70,7 @@ export function Services({ onChoose }: {onChoose: (id: string) => void}) {
                   <p>{lead} {detail}</p>
                   <div className="service-hours"><Clock3 size={17} />{timing}</div>
                   <a className="text-link" href="#calculator" onClick={() => onChoose(id)}>
-                    Рассчитать стоимость <ArrowUpRight size={19}/>
+                    <Calculator size={18} aria-hidden="true"/> Рассчитать стоимость
                   </a>
                 </div>
               </div>
@@ -90,15 +92,15 @@ const stages = [
 export function About() {
   return <section className="section about" id="about" aria-labelledby="about-title">
     <div className="wrap">
-      <div className="eyebrow">О студии APEX</div>
       <div className="about-heading">
         <h2 className="section-title" id="about-title">От осмотра до&nbsp;идеального результата</h2>
         <p>В APEX уход начинается с диагностики. Для каждой поверхности подбираем свои материалы, от мягкой кисти для перфорированной кожи до полировального круга для тонкого лака.</p>
       </div>
       <div className="about-layout">
-        <div className="about-photo" data-photo>
+        <figure className="about-photo" data-photo>
           <Photo alt="Специалист APEX осматривает крыло при направленном свете" file="studio" sizes="(max-width:760px) 94vw, 37vw"/>
-        </div>
+          <figcaption className="section-caption">О студии APEX</figcaption>
+        </figure>
         <ol>
           {stages.map(([title, detail], i) => <li key={title}>
             <span aria-hidden="true">{pad(i+1)}</span>
